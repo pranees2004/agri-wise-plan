@@ -1,14 +1,35 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { useState } from "react";
+import { LoginForm } from "@/components/auth/login-form";
+import { Dashboard } from "./Dashboard";
 
 const Index = () => {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
-  );
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userType, setUserType] = useState<"farmer" | "admin">("farmer");
+  const [userData, setUserData] = useState<any>(null);
+
+  const handleLogin = (type: "farmer" | "admin", data: any) => {
+    setUserType(type);
+    setUserData(data);
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setUserType("farmer");
+    setUserData(null);
+  };
+
+  if (isAuthenticated && userData) {
+    return (
+      <Dashboard 
+        userType={userType} 
+        userData={userData} 
+        onLogout={handleLogout} 
+      />
+    );
+  }
+
+  return <LoginForm onLogin={handleLogin} />;
 };
 
 export default Index;

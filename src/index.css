@@ -2,39 +2,54 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Agricultural Design System - Earthy, natural colors for farming platform */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 45 30% 98%;
+    --foreground: 25 20% 15%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 25 20% 15%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 25 20% 15%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary: Deep forest green */
+    --primary: 125 40% 25%;
+    --primary-foreground: 0 0% 98%;
+    --primary-light: 125 35% 35%;
+    --primary-lighter: 125 30% 85%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    /* Secondary: Warm earth brown */
+    --secondary: 30 25% 45%;
+    --secondary-foreground: 0 0% 98%;
+    --secondary-light: 30 20% 75%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Agricultural accent: Fresh grass green */
+    --accent: 95 45% 55%;
+    --accent-foreground: 25 20% 15%;
+    --accent-light: 95 40% 85%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    /* Muted: Soft beige/cream */
+    --muted: 40 20% 92%;
+    --muted-foreground: 25 15% 45%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    /* Success: Vibrant crop green */
+    --success: 110 50% 45%;
+    --success-foreground: 0 0% 98%;
+    --success-light: 110 40% 85%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    /* Warning: Golden harvest */
+    --warning: 45 90% 55%;
+    --warning-foreground: 25 20% 15%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 40 15% 88%;
+    --input: 40 15% 95%;
+    --ring: 125 40% 25%;
 
     --radius: 0.5rem;
 
