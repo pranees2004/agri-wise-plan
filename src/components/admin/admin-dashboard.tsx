@@ -133,48 +133,48 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
   return (
     <div className="space-y-6">
       {/* Welcome Section */}
-      <div className="bg-gradient-to-r from-primary-lighter to-secondary-light p-6 rounded-lg">
-        <h1 className="text-2xl font-bold text-primary mb-2">
+      <div className="bg-gradient-to-r from-primary-lighter to-secondary-light p-6 rounded-lg border border-primary/20">
+        <h1 className="text-3xl font-bold text-primary mb-2">
           Admin Dashboard - Welcome {adminName}! 👨‍💼
         </h1>
-        <p className="text-muted-foreground">
+        <p className="text-foreground/80">
           Manage farmers, monitor platform usage, and oversee agricultural activities across regions.
         </p>
       </div>
 
       {/* Overview Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Farmers</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
+        <Card className="hover:shadow-lg transition-shadow border-primary/10 hover:border-primary/30">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 group hover:bg-primary-lighter/5 transition-colors">
+            <CardTitle className="text-sm font-semibold text-primary">Total Farmers</CardTitle>
+            <Users className="h-5 w-5 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{users.length}</div>
+            <div className="text-3xl font-bold text-primary">{users.length}</div>
             <p className="text-xs text-muted-foreground">+2 this month</p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Land Area</CardTitle>
-            <MapPin className="h-4 w-4 text-muted-foreground" />
+        <Card className="hover:shadow-lg transition-shadow border-accent/10 hover:border-accent/30">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 group hover:bg-accent-light/20 transition-colors">
+            <CardTitle className="text-sm font-semibold text-accent">Total Land Area</CardTitle>
+            <MapPin className="h-5 w-5 text-accent" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-3xl font-bold text-accent">
               {users.reduce((sum, user) => sum + user.totalArea, 0)} cents
             </div>
             <p className="text-xs text-muted-foreground">Across {new Set(users.map(u => u.state)).size} states</p>
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Active Users</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+        <Card className="hover:shadow-lg transition-shadow border-success/10 hover:border-success/30">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 group hover:bg-success-light/20 transition-colors">
+            <CardTitle className="text-sm font-semibold text-success">Active Users</CardTitle>
+            <TrendingUp className="h-5 w-5 text-success" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-3xl font-bold text-success">
               {users.filter(u => u.status === "Active").length}
             </div>
             <p className="text-xs text-muted-foreground">
@@ -183,13 +183,13 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
           </CardContent>
         </Card>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Crop Varieties</CardTitle>
-            <Sprout className="h-4 w-4 text-muted-foreground" />
+        <Card className="hover:shadow-lg transition-shadow border-secondary/10 hover:border-secondary/30">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 group hover:bg-secondary-light/20 transition-colors">
+            <CardTitle className="text-sm font-semibold text-secondary">Crop Varieties</CardTitle>
+            <Sprout className="h-5 w-5 text-secondary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-3xl font-bold text-secondary">
               {new Set(users.flatMap(u => u.crops)).size}
             </div>
             <p className="text-xs text-muted-foreground">Different crops grown</p>
@@ -198,15 +198,23 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
       </div>
 
       {/* User Management Section */}
-      <Card>
-        <CardHeader>
+      <Card className="border-primary/10">
+        <CardHeader className="bg-gradient-to-r from-primary-lighter/10 to-secondary-light/10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
-              <CardTitle>Farmer Management</CardTitle>
+              <CardTitle className="text-primary flex items-center gap-2">
+                <Users className="h-5 w-5" aria-hidden="true" />
+                Farmer Management
+              </CardTitle>
               <CardDescription>View and manage registered farmers</CardDescription>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm">
+              <Button 
+                variant="outline" 
+                size="sm"
+                className="font-semibold"
+                aria-label="Export farmer data"
+              >
                 <Download className="h-4 w-4 mr-2" />
                 Export
               </Button>
@@ -216,12 +224,13 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
           {/* Filters */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
             <div className="relative">
-              <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <Search className="absolute left-3 top-3 h-4 w-4 text-primary" />
               <Input
                 placeholder="Search farmers..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
+                className="pl-10 focus:ring-primary focus:border-primary"
+                aria-label="Search farmers by name, phone, or city"
               />
             </div>
             
@@ -250,11 +259,16 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
               </SelectContent>
             </Select>
             
-            <Button variant="outline" onClick={() => {
-              setSearchTerm("");
-              setStateFilter("");
-              setSizeFilter("");
-            }}>
+            <Button 
+              variant="outline" 
+              onClick={() => {
+                setSearchTerm("");
+                setStateFilter("");
+                setSizeFilter("");
+              }}
+              className="font-semibold"
+              aria-label="Clear all filters"
+            >
               <Filter className="h-4 w-4 mr-2" />
               Clear Filters
             </Button>
@@ -277,19 +291,22 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
             </TableHeader>
             <TableBody>
               {filteredUsers.map((user) => (
-                <TableRow key={user.id}>
-                  <TableCell className="font-medium">{user.name}</TableCell>
+                <TableRow 
+                  key={user.id}
+                  className="hover:bg-accent/5 transition-colors group"
+                >
+                  <TableCell className="font-semibold text-primary">{user.name}</TableCell>
                   <TableCell className="text-sm">{user.phone}</TableCell>
                   <TableCell>
                     <div className="text-sm">
-                      <div>{user.city}, {user.state}</div>
-                      <div className="text-muted-foreground">{user.district}</div>
+                      <div className="font-medium">{user.city}, {user.state}</div>
+                      <div className="text-muted-foreground text-xs">{user.district}</div>
                     </div>
                   </TableCell>
                   <TableCell>
                     <div>
-                      <div className="font-medium">{user.totalArea} cents</div>
-                      <Badge variant="outline" className="text-xs">
+                      <div className="font-semibold text-accent">{user.totalArea} cents</div>
+                      <Badge variant="outline" className="text-xs font-semibold">
                         {getLandSizeCategory(user.totalArea)}
                       </Badge>
                     </div>
@@ -297,19 +314,19 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
                   <TableCell>
                     <div className="flex flex-wrap gap-1">
                       {user.crops.map((crop, index) => (
-                        <Badge key={index} variant="secondary" className="text-xs">
+                        <Badge key={index} variant="secondary" className="text-xs font-semibold">
                           {crop}
                         </Badge>
                       ))}
                     </div>
                   </TableCell>
                   <TableCell>
-                    <Badge className={getStatusColor(user.status)}>
+                    <Badge className={`${getStatusColor(user.status)} font-semibold`}>
                       {user.status}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-sm">
-                    <div>{new Date(user.joinDate).toLocaleDateString()}</div>
+                    <div className="font-medium">{new Date(user.joinDate).toLocaleDateString()}</div>
                     <div className="text-muted-foreground text-xs">
                       Last active: {user.lastActive}
                     </div>
@@ -319,6 +336,8 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
                       variant="ghost" 
                       size="sm"
                       onClick={() => setSelectedUser(user)}
+                      className="opacity-0 group-hover:opacity-100 transition-opacity font-semibold"
+                      aria-label={`View details for ${user.name}`}
                     >
                       <Eye className="h-4 w-4" />
                     </Button>
@@ -338,32 +357,52 @@ export function AdminDashboard({ adminName }: AdminDashboardProps) {
 
       {/* Selected User Details Modal would go here */}
       {selectedUser && (
-        <Card className="bg-accent-light">
-          <CardHeader>
+        <Card className="bg-gradient-to-r from-accent-light to-accent-light/50 border-accent/30">
+          <CardHeader className="bg-gradient-to-r from-accent-light/50 to-primary-lighter/20">
             <div className="flex justify-between items-center">
-              <CardTitle>Farmer Details: {selectedUser.name}</CardTitle>
-              <Button variant="outline" onClick={() => setSelectedUser(null)}>
+              <CardTitle className="text-primary flex items-center gap-2">
+                <Users className="h-5 w-5" aria-hidden="true" />
+                Farmer Details: {selectedUser.name}
+              </CardTitle>
+              <Button 
+                variant="outline" 
+                onClick={() => setSelectedUser(null)}
+                className="font-semibold"
+                aria-label="Close farmer details"
+              >
                 Close
               </Button>
             </div>
           </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <h4 className="font-medium mb-2">Contact Information</h4>
-                <p className="text-sm text-muted-foreground">Phone: {selectedUser.phone}</p>
+          <CardContent className="pt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="bg-background/50 p-4 rounded-lg border border-border">
+                <h4 className="font-semibold text-primary mb-3 flex items-center gap-2">
+                  📞 Contact Information
+                </h4>
+                <p className="text-sm font-medium mb-1">Phone</p>
+                <p className="text-sm text-muted-foreground mb-3">{selectedUser.phone}</p>
+                <p className="text-sm font-medium mb-1">Location</p>
                 <p className="text-sm text-muted-foreground">
-                  Location: {selectedUser.city}, {selectedUser.district}, {selectedUser.state}
+                  {selectedUser.city}, {selectedUser.district}, {selectedUser.state}
                 </p>
               </div>
-              <div>
-                <h4 className="font-medium mb-2">Farming Details</h4>
-                <p className="text-sm text-muted-foreground">
-                  Total Land: {selectedUser.totalArea} cents
+              <div className="bg-background/50 p-4 rounded-lg border border-border">
+                <h4 className="font-semibold text-accent mb-3 flex items-center gap-2">
+                  🌾 Farming Details
+                </h4>
+                <p className="text-sm font-medium mb-1">Total Land</p>
+                <p className="text-sm text-muted-foreground mb-3">
+                  {selectedUser.totalArea} cents
                 </p>
-                <p className="text-sm text-muted-foreground">
-                  Crops: {selectedUser.crops.join(", ")}
-                </p>
+                <p className="text-sm font-medium mb-1">Crops Grown</p>
+                <div className="flex flex-wrap gap-1 mt-1">
+                  {selectedUser.crops.map((crop, index) => (
+                    <Badge key={index} variant="secondary" className="font-semibold">
+                      {crop}
+                    </Badge>
+                  ))}
+                </div>
               </div>
             </div>
           </CardContent>

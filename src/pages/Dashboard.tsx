@@ -13,7 +13,7 @@ export function Dashboard({ userType, userData, onLogout }: DashboardProps) {
   const userName = userType === "farmer" ? userData.name : userData.username;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-background via-accent-light/20 to-background">
       <NavigationBar
         userName={userName}
         userRole={userType}
