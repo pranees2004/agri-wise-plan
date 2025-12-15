@@ -37,12 +37,19 @@ export function NavigationBar({ userName, userRole, notifications = 0, onLogout 
         
         <div className="flex items-center space-x-4">
           {/* Notifications */}
-          <Button variant="ghost" size="icon" className="relative">
-            <Bell className="h-5 w-5" />
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            className="relative hover:bg-accent/50 focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all"
+            aria-label={`Notifications (${notifications} unread)`}
+            title={`You have ${notifications} unread notifications`}
+          >
+            <Bell className="h-5 w-5 text-primary" />
             {notifications > 0 && (
               <Badge 
                 variant="destructive" 
-                className="absolute -top-1 -right-1 h-5 w-5 text-xs flex items-center justify-center p-0"
+                className="absolute -top-1 -right-1 h-5 w-5 text-xs flex items-center justify-center p-0 font-bold"
+                aria-live="polite"
               >
                 {notifications}
               </Badge>
@@ -52,9 +59,13 @@ export function NavigationBar({ userName, userRole, notifications = 0, onLogout 
           {/* User Menu */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center space-x-2">
-                <User className="h-5 w-5" />
-                <span className="font-medium">{userName}</span>
+              <Button 
+                variant="ghost" 
+                className="flex items-center space-x-2 hover:bg-accent/50 focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all"
+                aria-label={`User menu for ${userName}`}
+              >
+                <User className="h-5 w-5 text-primary" />
+                <span className="font-semibold text-foreground">{userName}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
